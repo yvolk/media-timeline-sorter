@@ -60,6 +60,7 @@ public class ParsedNameTest {
         assertOneTime("yv015-VID_20200718_210725000_Organic_Maps.mp4", 0);
         assertOneTime("yv015-20200718_210725000.mp4", expectedTime);
         assertOneTime("yv015-20200718_210725000-super.mp4", expectedTime);
+        assertOneTime("yv015-20200718_210725000~2.mp4", expectedTime);
         assertOneTime("125-yv015-VID_20200718_210725000.mp4", expectedTime);
         assertOneTime("003-yv015-VID_20200718_210725000-best-clip.mp4", expectedTime);
         assertOneTime("zagv036-вода-бурлит.mov", 0);

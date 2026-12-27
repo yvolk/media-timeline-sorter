@@ -155,6 +155,9 @@ public class ParsedName {
         if (toParse.contains("-")) {
             toParse = toParse.substring(0, toParse.indexOf("-"));
         }
+        if (toParse.contains("~")) {
+            toParse = toParse.substring(0, toParse.indexOf("~"));
+        }
         if (toParse.contains(".")) {
             toParse = toParse.substring(0, toParse.indexOf("."));
         }
