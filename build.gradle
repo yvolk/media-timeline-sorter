@@ -1,0 +1,34 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.yurivolkov.app'
+version = '1.0.5'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    compileOnly 'org.jetbrains:annotations:23.0.0'
+    testImplementation 'junit:junit:4.13.2'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.deprecation = true
+}
+
+jar {
+    manifest {
+        attributes 'Main-Class': 'com.yurivolkov.mediatimelinesorter.Main',
+                   'Implementation-Title': project.name,
+                   'Implementation-Version': project.version
+    }
+}

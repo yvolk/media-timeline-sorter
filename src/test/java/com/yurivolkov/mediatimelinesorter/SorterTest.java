@@ -1,20 +1,18 @@
 package com.yurivolkov.mediatimelinesorter;
 
+import org.junit.Rule;
 import org.junit.Test;
+import org.junit.rules.TemporaryFolder;
 
 import java.io.IOException;
-import java.nio.file.DirectoryIteratorException;
-import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.attribute.FileTime;
-import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
 /*
  * Copyright (c) 2017 yvolk (Yuri Volkov), http://yurivolkov.com
  *
@@ -31,6 +29,9 @@ import static org.junit.Assert.fail;
  * limitations under the License.
  */
 public class SorterTest {
+    @Rule
+    public final TemporaryFolder temporaryFolder = new TemporaryFolder();
+
     long baseTime = System.currentTimeMillis();
 
     @Test
@@ -48,20 +49,7 @@ public class SorterTest {
 
     @Test
     public void wholeProcess() throws Exception {
-        Path currentDir = Paths.get("");
-        listDir(currentDir);
-        Path testFilesToChange = currentDir.resolve("target/test-classes/test-files-to-change");
-        if (Files.exists(testFilesToChange)) {
-            System.out.println("Recreating existing dir: " + testFilesToChange);
-            for (Path target : listDir(testFilesToChange)) {
-                Files.delete(target);
-            }
-            Files.delete(testFilesToChange);
-            if (Files.exists(testFilesToChange)) {
-                fail("Couldn't delete: " + testFilesToChange);
-            }
-        }
-        Files.createDirectory(testFilesToChange);
+        Path testFilesToChange = temporaryFolder.getRoot().toPath();
 
         MediaFile yp38 = addFile(testFilesToChange, "yp0038.jpg", 0);
         MediaFile yp39 = addFile(testFilesToChange, "yp0039.mp4", -200);
@@ -89,8 +77,6 @@ public class SorterTest {
         MediaFile ri057 = addFile(testFilesToChange, "121-ri057-IMG_6395.MOV", 11000);
         MediaFile ri086 = addFile(testFilesToChange, "122-ri086-IMG_6627.MOV", 11010);
         MediaFile ri127 = addFile(testFilesToChange, "123-ri127-1ccf9068-ae59-40a2-848b-91b16244b4b3.jpg", 10100);
-
-        listDir(testFilesToChange);
 
         Sorter sorter = new Sorter(testFilesToChange);
         List<MediaFile> files = sorter.getFiles();
@@ -141,21 +127,4 @@ public class SorterTest {
         Files.setLastModifiedTime(path, FileTime.fromMillis(baseTime + seconds * 1000));
         return new MediaFile(path);
     }
-
-    public List<Path> listDir(Path dir) {
-        System.out.println("Listing dir: '" + dir + "'");
-        List<Path> files = new ArrayList<>();
-        try (DirectoryStream<Path> stream = Files.newDirectoryStream(dir)) {
-            for (Path path: stream) {
-                System.out.println("path: " + path);
-                files.add(path);
-            }
-        } catch (IOException | DirectoryIteratorException x) {
-            // IOException can never be thrown by the iteration.
-            // In this snippet, it can only be thrown by newDirectoryStream.
-            System.err.println(x);
-        }
-        return files;
-    }
-
 }
