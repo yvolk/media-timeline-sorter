@@ -6,7 +6,7 @@ of image and video files into one sequence of files with names, sorted chronolog
 These are usually files, created at different devices 
 at the same time period, e.g. during two weeks...
  
-I use it for the last 14 years to organize photos and videos that we and our friends
+I use it since 2006 to organize photos and videos that we and our friends
 shot during our vacation trips. We ride and walk together, take similar pictures
 of the same wonders and of each other. On our return home we have several bunches of files,
 often thousands of files in each bunch.
@@ -49,6 +49,9 @@ This also often occurs when travelling to the other Time Zone.
 3. Copy files from all bunches to the same folder. 
 
 ## Build
+
+The project uses Kotlin 2.5.0 and Gradle Kotlin DSL. The executable JAR includes
+the Kotlin runtime.
 
 Install JDK 25 and set `JAVA_HOME` to its installation directory.
 From the project root, run `./gradlew clean build` on macOS or Linux,
