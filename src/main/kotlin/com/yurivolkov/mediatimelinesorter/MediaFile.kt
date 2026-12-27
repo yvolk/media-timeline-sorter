@@ -109,6 +109,12 @@ class MediaFile(val path: Path) : Comparable<MediaFile> {
         }
     }
 
+    fun nameAndTime(): String {
+        val time = if (fileTime == 0L) " - " else Date(fileTime).toString()
+        val change = if (timeChanged()) ", ${fileTime - fileTimeInitial}ms" else ""
+        return "${name.name}, $time$change"
+    }
+
     override fun toString(): String {
         val time = if (fileTime == 0L) " - " else Date(fileTime).toString()
         val change = if (timeChanged()) ", ${fileTime - fileTimeInitial}ms" else ""

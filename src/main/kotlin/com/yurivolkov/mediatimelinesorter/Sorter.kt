@@ -54,7 +54,7 @@ class Sorter(val dir: Path) {
 
             if (end != null) {
                 check(previous < 0 || files[previous].bestTime <= end.bestTime) {
-                    "file ${files[previous]} is older than $end"
+                    "file 1 is older than file 2\n1. ${files[previous].nameAndTime()}\n2. ${end.nameAndTime()}"
                 }
                 end.tryToSetTimeFromName()
                 previous = next
